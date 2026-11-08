@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>curl使用 | elden_lord的博客</title>
+    <meta name="author" content="Elden Lord" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>ELDEN_LORD的博客</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;ELDEN_LORD的博客</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>curl使用</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/11/8
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/Security/" style="color: #00bcd4">
+                    Security
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>这次网络课的作业是”任意使用 curl，截图记录并发布博客”。我没有去跑复杂接口，而是用 curl 把<strong>打开自己博客</strong>这件每天都在发生的事拆开看了一遍。结果发现：浏览器里一秒钟完成的动作，在 curl 眼里其实是两步。</p>
+<span id="more"></span>
+
+<h2 id="一、实验环境"><a href="#一、实验环境" class="headerlink" title="一、实验环境"></a>一、实验环境</h2><p>先确认工具本身。</p>
+<p><img src="/images/curl/02-curl-version.png" alt="curl --version 输出"></p>
+<p>图里这一行信息量很大：</p>
+<ul>
+<li><code>curl 8.20.0 (x86_64-pc-linux-gnu)</code>：版本 8.20.0，运行在 64 位 Linux（Kali）上；</li>
+<li><code>libcurl/8.20.0 OpenSSL/3.6.2</code>：底层用 OpenSSL，所以能发 HTTPS 请求；</li>
+<li><code>brotli/1.2.0 zstd/1.5.7</code>：支持两种现代压缩算法，传输时更省流量；</li>
+<li><code>Protocols:</code> 后面一长串，除了 http&#x2F;https，还有 ftp、smtp、telnet、ws&#x2F;wss 等二十多种协议；</li>
+<li><code>Features:</code> 里的 <code>HSTS</code>、<code>HTTP2</code>、<code>SSL</code> 说明它支持强制 HTTPS、HTTP&#x2F;2 和加密传输。</li>
+</ul>
+<p>一句话：<strong>curl 不是”网页下载器”，而是一个能发各种协议请求的通用客户端。</strong></p>
+<h2 id="二、实验：用-i-看清一次访问"><a href="#二、实验：用-i-看清一次访问" class="headerlink" title="二、实验：用 -i 看清一次访问"></a>二、实验：用 <code>-i</code> 看清一次访问</h2><pre><code class="language-bash">curl -i aoligei11172.github.io
+</code></pre>
+<p>这里用自己的博客地址来测试，不加任何参数时，curl 只把网页正文打到屏幕上；加上 <code>-i</code>，它会<strong>先把响应头打出来，再打正文</strong>。</p>
+<p><img src="/images/curl/01-curl-301.png" alt="curl -i 的输出"></p>
+<p>第一行就是结论：</p>
+<pre><code>HTTP/1.1 301 Moved Permanently
+</code></pre>
+<p>301 表示”永久重定向”，意思是：<strong>你要的东西不在这个地址了，去 <code>Location</code> 指定的地方拿。</strong></p>
+<h2 id="三、响应头逐条读"><a href="#三、响应头逐条读" class="headerlink" title="三、响应头逐条读"></a>三、响应头逐条读</h2><table>
+<thead>
+<tr>
+<th>响应头</th>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Location</code></td>
+<td><code>https://aoligei11172.github.io/</code></td>
+<td>真正要去的新地址，多了个 <code>https://</code></td>
+</tr>
+<tr>
+<td><code>Content-Length</code></td>
+<td><code>162</code></td>
+<td>这个跳转页面只有 162 字节，很小</td>
+</tr>
+<tr>
+<td><code>Server</code></td>
+<td><code>GitHub.com</code></td>
+<td>由 GitHub Pages 的边缘节点返回</td>
+</tr>
+<tr>
+<td><code>Content-Type</code></td>
+<td><code>text/html</code></td>
+<td>正文按 HTML 渲染（就是下面那段 nginx 页面）</td>
+</tr>
+<tr>
+<td><code>Via</code></td>
+<td><code>1.1 varnish</code></td>
+<td>中间经过了 Fastly 的缓存层</td>
+</tr>
+<tr>
+<td><code>X-Served-By</code></td>
+<td><code>cache-hkg-vhhh8650041-HKG</code></td>
+<td>实际处理请求的是香港节点</td>
+</tr>
+<tr>
+<td><code>X-Cache</code></td>
+<td><code>MISS</code></td>
+<td>这次没命中缓存，回源取了一次</td>
+</tr>
+<tr>
+<td><code>Age</code></td>
+<td><code>0</code></td>
+<td>缓存里的副本只存在了 0 秒</td>
+</tr>
+<tr>
+<td><code>Date</code></td>
+<td><code>Sun, 08 Nov 2026 08:42:44 GMT</code></td>
+<td>服务器时间（GMT，比北京时间晚 8 小时）</td>
+</tr>
+</tbody></table>
+<p>空行之后是正文：一个只有 162 字节的极简 HTML 页面，末尾的 <code>&lt;center&gt;nginx&lt;/center&gt;</code> 说明它是 GitHub 边缘节点上的 nginx 直接返回的。浏览器根本不会把这个页面渲染给你看，因为它看到 301 就直接跳到新地址了。<strong>curl 不跳，所以你才能看见中间这一步。</strong></p>
+<h2 id="四、为什么会被-301"><a href="#四、为什么会被-301" class="headerlink" title="四、为什么会被 301"></a>四、为什么会被 301</h2><p>原因藏在我敲的命令里：<code>aoligei11172.github.io</code> <strong>没有写协议</strong>，curl 就默认用 <code>http://</code> 去请求；而 GitHub Pages 对 HTTP 一律强制跳转到 HTTPS，于是返回 301。</p>
+<p>验证一下，直接请求 HTTPS 地址：</p>
+<pre><code class="language-bash">curl -I https://aoligei11172.github.io
+</code></pre>
+<p><code>-I</code> 是只发 HEAD 请求，只要响应头不要正文。这时返回的应该是 <code>HTTP/1.1 200 OK</code>，不再跳转。</p>
+<h2 id="五、几个容易混的点"><a href="#五、几个容易混的点" class="headerlink" title="五、几个容易混的点"></a>五、几个容易混的点</h2><ul>
+<li><strong><code>-i</code> 和 <code>-I</code></strong>：小写 <code>-i</code> 是”GET 请求 + 带上响应头”；大写 <code>-I</code> 是”只发 HEAD，只要头”。前者能看正文，后者更快。</li>
+<li><strong>301 和 302</strong>：301 是永久重定向（会被浏览器和搜索引擎缓存），302 是临时重定向。</li>
+<li><strong>浏览器会自动跟，curl 不会</strong>：想让 curl 跟着跳到最终页面，要加 <code>-L</code>：</li>
+</ul>
+<pre><code class="language-bash">curl -iL aoligei11172.github.io
+</code></pre>
+<p>这时状态码就变成 200，<code>Location</code> 也不会再出现——因为你已经站在新地址上了。</p>
+<h2 id="六、小结"><a href="#六、小结" class="headerlink" title="六、小结"></a>六、小结</h2><p>三条命令、两个参数，我搞明白了三件事：</p>
+<ol>
+<li><code>curl -i</code> 能看到浏览器”藏起来”的响应头，跳转、缓存、CDN 节点全在里面；</li>
+<li>不加协议时 curl 默认走 HTTP，这就解释了为什么访问自己的 HTTPS 站点会先吃一个 301；</li>
+<li><code>-L</code> 决定跟不跟跳转，<code>-I</code> 决定要不要正文。</li>
+</ol>
+<p>以前只知道”网页能打开”，现在知道”打开”背后至少有一次 301 和一次 200。下一步打算用 curl 批量检查自己站点里有没有死链。</p>
+
+    </div>
+    
+    
+    
+    
+    <div id="comment">
+        <div id="giscus-container" class="giscus"></div>
+    </div>
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 elden_lord的博客
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;Elden Lord
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+<script
+    src="https://giscus.app/client.js"
+    data-repo="aoligei11172/aoligei11172.github.io"
+    data-repo-id="R_kgDOR5V77g"
+    data-category="General"
+    data-category-id="DIC_kwDOR5V77s4DKNkA"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="preferred_color_scheme"
+    data-lang="zh-CN"
+    crossorigin
+    async
+></script>
+
+
+
+
+
+    
+</body>
+</html>
