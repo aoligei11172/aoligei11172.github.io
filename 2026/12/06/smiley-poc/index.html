@@ -184,28 +184,28 @@
             
             <span class="tag">
                 
-                <a href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/" style="color: #03a9f4">
+                <a href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/" style="color: #00a596">
                     渗透测试
                 </a>
             </span>
             
             <span class="tag">
                 
-                <a href="/tags/%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/" style="color: #00bcd4">
+                <a href="/tags/%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/" style="color: #ff7d73">
                     漏洞复现
                 </a>
             </span>
             
             <span class="tag">
                 
-                <a href="/tags/vsftpd/" style="color: #ffa2c4">
+                <a href="/tags/vsftpd/" style="color: #00a596">
                     vsftpd
                 </a>
             </span>
             
             <span class="tag">
                 
-                <a href="/tags/CVE-2011-2523/" style="color: #00bcd4">
+                <a href="/tags/CVE-2011-2523/" style="color: #ffa2c4">
                     CVE-2011-2523
                 </a>
             </span>
@@ -220,6 +220,8 @@
 </blockquote>
 <h2 id="一、这个漏洞是怎么回事"><a href="#一、这个漏洞是怎么回事" class="headerlink" title="一、这个漏洞是怎么回事"></a>一、这个漏洞是怎么回事</h2><p>2011 年，vsftpd 官方下载服务器被攻破，2.3.4 版本的源码包被换成了带后门的版本。后门的触发条件很简单：<strong>FTP 登录的用户名里带一个笑脸 <code>:)</code></strong>。只要用户名里出现这两个字符，vsftpd 就会以 root 权限在 <strong>6200 端口</strong>启动一个 <code>/bin/sh</code>。</p>
 <p>也就是说，攻击者不用知道任何账号密码，发一个带笑脸的用户名，就能拿到这台机器的 root shell。</p>
+<span id="more"></span>
+
 <h2 id="二、后门代码"><a href="#二、后门代码" class="headerlink" title="二、后门代码"></a>二、后门代码</h2><p>后门被插在 <code>str.c</code> 里，核心就是判断用户名里有 <code>:</code> 和 <code>)</code> 两个字符连着出现：</p>
 <pre><code class="language-c">/* str.c 中被插入的代码（简化示意） */
 if (p_str-&gt;p_buf[i] == 0x3a &amp;&amp; p_str-&gt;p_buf[i + 1] == 0x29) {
